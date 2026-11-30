@@ -59,3 +59,8 @@ body{font-size:1rem}
 .upcoming-panel .event-actions a:hover,.upcoming-panel .event-actions button:hover{color:#ffadb0}
 .upcoming-panel .event-actions a:focus-visible,.upcoming-panel .event-actions button:focus-visible{outline-color:#fff}
 .upcoming-panel .event-share-status{color:#e0e6ef}
+
+/* CDYLC page: quick links to the camp website. */
+.camp-quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.camp-quick-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:650;font-size:.92rem;text-decoration:none}
+.camp-quick-links a:hover{border-color:var(--navy);color:var(--red)}
