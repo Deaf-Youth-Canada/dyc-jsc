@@ -4,6 +4,10 @@ The repository keeps the original, full-size files. This runs only on the
 copy in _site/ during the GitHub Actions build, so visitors download smaller
 images without anyone having to resize photos by hand.
 
+It also adds a tiny script to the top of every page so a visitor's saved
+light/dark choice (the switch in the header, see app.js) applies before the
+page is drawn, with no flash of the wrong colours.
+
 Usage: python scripts/optimize_images.py _site
 """
 import json
@@ -93,8 +97,27 @@ def make_app_icons(root):
     (root / 'site.webmanifest').write_text(json.dumps(manifest, indent=2) + '\n')
 
 
+THEME_SNIPPET = ('<script>try{var t=localStorage.getItem("dyc-theme");'
+                 'if(t==="dark"||t==="light")document.documentElement.classList.add(t==="dark"?"dk":"lt")}catch(e){}</script>')
+
+
+def add_theme_snippet(root):
+    count = 0
+    for page in sorted(root.glob('*.html')):
+        html = page.read_text(encoding='utf-8')
+        if 'dyc-theme' in html:
+            continue
+        for anchor in ('<meta charset="utf-8">', '<head>'):
+            if anchor in html:
+                page.write_text(html.replace(anchor, anchor + THEME_SNIPPET, 1), encoding='utf-8')
+                count += 1
+                break
+    print(f'Theme snippet added to {count} pages')
+
+
 def main(site):
     root = Path(site)
+    add_theme_snippet(root)
     make_app_icons(root)  # before the favicon below is shrunk
     before = after = 0
     targets = []
