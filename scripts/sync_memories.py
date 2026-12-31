@@ -53,6 +53,11 @@ def fetch(url, timeout=60):
         return response.read()
 
 
+def natural_key(name):
+    """Sort 'Day2-9' before 'Day2-10', the way people number photos."""
+    return [int(part) if part.isdigit() else part for part in re.split(r'(\d+)', name.lower())]
+
+
 def list_with_api(key, folder_id):
     """Return (photos, subfolders) directly inside one folder, using the Drive API."""
     photos, folders, token = [], [], None
@@ -73,6 +78,7 @@ def list_with_api(key, folder_id):
             (folders if f.get('mimeType') == 'application/vnd.google-apps.folder' else photos).append(entry)
         token = data.get('nextPageToken')
         if not token:
+            photos.sort(key=lambda p: natural_key(p['name']))
             return photos, folders
 
 
@@ -87,7 +93,7 @@ def list_with_embedded_view(folder_id):
             folders.append({'id': file_id, 'name': name})
         elif name.lower().endswith(IMAGE_EXTENSIONS):
             photos.append({'id': file_id, 'name': name})
-    photos.sort(key=lambda p: p['name'].lower())
+    photos.sort(key=lambda p: natural_key(p['name']))
     return photos, folders
 
 
