@@ -194,3 +194,15 @@ if (contactForm && /^https?:$/.test(window.location.protocol)) {
 
 // Home-screen icon and app name (files are generated during the build by scripts/optimize_images.py).
 (()=>{const head=document.head;const add=(tag,attrs)=>{if(head.querySelector(tag+'['+Object.keys(attrs)[0]+'="'+Object.values(attrs)[0]+'"]'))return;const el=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));head.append(el)};add('link',{rel:'manifest',href:'/site.webmanifest'});add('link',{rel:'apple-touch-icon',href:'/apple-touch-icon.png'});add('meta',{name:'theme-color',content:'#142039'});add('meta',{name:'apple-mobile-web-app-title',content:'DYC / JSC'})})();
+// Light/dark switch in the header. Without a saved choice the site follows the device setting
+// (see the dark mode rules in polish.css); a choice adds class "dk" or "lt" to <html> and is remembered.
+(()=>{const root=document.documentElement;const mq=matchMedia('(prefers-color-scheme: dark)');let saved=null;try{saved=localStorage.getItem('dyc-theme')}catch{}
+const apply=()=>{root.classList.toggle('dk',saved==='dark');root.classList.toggle('lt',saved==='light')};apply();
+const isDark=()=>saved?saved==='dark':mq.matches;
+const btn=document.createElement('button');btn.type='button';btn.className='theme-toggle';
+const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const label=()=>{const d=isDark();btn.innerHTML=d?sun:moon;const t=d?(lang==='fr'?'Passer au mode clair':'Switch to light mode'):(lang==='fr'?'Passer au mode sombre':'Switch to dark mode');btn.setAttribute('aria-label',t);btn.title=t};
+btn.addEventListener('click',()=>{saved=isDark()?'light':'dark';try{localStorage.setItem('dyc-theme',saved)}catch{};apply();label()});
+if(mq.addEventListener)mq.addEventListener('change',()=>{if(!saved)label()});
+if(languageButton){languageButton.addEventListener('click',label);languageButton.before(btn)}label()})();
