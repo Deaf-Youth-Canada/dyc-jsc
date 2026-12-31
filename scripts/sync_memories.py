@@ -15,6 +15,10 @@ Board members add or remove photos in the public Drive folder
 The folder must stay shared as "Anyone with the link can view". If GOOGLE_API_KEY is
 set (as a repository secret), the official Drive API is used to list the folder;
 otherwise the folder's public embedded view is read.
+
+site-images.json lists other site pictures kept in Drive (for example page banners,
+in the "DYC / JSC Website Images" folder). Each {"id", "path"} entry is downloaded
+the same way and saved to _site/<path>, so large photos never need to live in GitHub.
 """
 import io
 import json
@@ -30,6 +34,7 @@ from PIL import Image, ImageOps
 
 FOLDER_ID = os.environ.get('MEMORIES_FOLDER_ID', '1pWCAo0ToohYILA4RQEAhZRW5YjfdMDpT')
 LIST_FILE = Path('memories.json')
+SITE_IMAGES_FILE = Path('site-images.json')
 CACHE_DIR = Path(os.environ.get('MEMORIES_CACHE', '.memories-cache'))
 IMAGE_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp')
 MAX_WIDTH = 1600
@@ -132,6 +137,26 @@ def command_download(site):
                 ready.append({'src': f'assets/drive-memories/{cached.name}', 'width': image.width, 'height': image.height})
     (site / 'memories.json').write_text(json.dumps({'photos': ready}) + '\n')
     print(f'Memories: {len(ready)} of {len(photos)} Drive photos ready')
+    download_site_images(site)
+
+
+def download_site_images(site):
+    try:
+        images = json.loads(SITE_IMAGES_FILE.read_text()).get('images', []) if SITE_IMAGES_FILE.exists() else []
+    except ValueError:
+        images = []
+    for entry in images:
+        file_id, path = entry.get('id', ''), entry.get('path', '')
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', file_id) or not re.fullmatch(r'assets/[A-Za-z0-9_/-]+\.jpg', path):
+            continue
+        cached = download_photo(file_id)
+        if cached:
+            target = site / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cached, target)
+            print(f'Site image ready: {path}')
+        else:
+            print(f'Site image missing: {path}')
 
 
 if __name__ == '__main__':
