@@ -65,42 +65,95 @@ body{font-size:1rem}
 .camp-quick-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:650;font-size:.92rem;text-decoration:none}
 .camp-quick-links a:hover{border-color:var(--navy);color:var(--red)}
 
-/* Dark mode: follows the visitor's phone or computer setting. */
+/* Dark mode: follows the visitor's phone or computer setting, unless they choose with the
+   light/dark switch in the header. app.js adds class "dk" (dark) or "lt" (light) to <html>. */
 @media (prefers-color-scheme:dark){
-:root{color-scheme:dark;--ink:#e6ebf3;--muted:#aeb8c8;--light:#18233a;--line:#2b3954;--dk-bg:#0e1524;--dk-surface:#151f33;--dk-text:#f1f4f9;--dk-accent:#ff8a93}
-body{background:var(--dk-bg);color:var(--ink)}
-header{background:var(--dk-bg);border-bottom-color:#222e46}
-.topline{background:#090f1b}
-h1,h2,h3,h4,.album-title,.opportunity-card h3,.contact-form h2,#contact .contact-aside h2{color:var(--dk-text)}
-.eyebrow,.label,.home-about .text-link,nav a[aria-current="page"],nav a:hover,.text-link:hover,.brand strong span{color:var(--dk-accent)}
-#language,.about-toggle,.menu,.calendar-controls button,.bylaw-languages button,.bylaw-toolbar select{color:var(--ink)}
-#language{border-color:#3a4864}
-.about-submenu{background:var(--dk-surface);border-color:var(--line)}
-.about-submenu a:hover,.calendar-controls button:hover,.resource-region>summary:hover{background:#1f2c47}
-.brand img{filter:brightness(1.25) saturate(1.1)}
-.button.outline{color:var(--dk-text);border-color:#8d9ab0}
-.button.outline:hover{background:var(--dk-text);color:var(--dk-bg)}
-.events-section,.home-explore,.home-about,.community,.resources,.section.home-newsletter,.who-history.history-timeline,.who-motto,#contact.contact,.breadcrumb,.pillars article{background:var(--dk-bg)}
-.home-about,.section.home-newsletter{background:var(--light)}
-.calendar,.board-card,.explore-card,.contact-form,.resource-region,.connection-list a,.connection-list .is-unlinked,.history-entry,.camp-quick-links a,#calendar-sync-status,.opportunity-card,.bylaw-languages button,.bylaw-toolbar select,.calendar-controls button{background:var(--dk-surface);border-color:var(--line)}
-.calendar-day{color:var(--ink)}
-.calendar-day:hover,.calendar-day[aria-pressed="true"]{background:#24345a}
-.calendar-day[aria-pressed="true"]{border-color:#8d9ab0}
-.connection-list .connection-name,.calendar-event .event-time,.resource-region>summary::after,#contact .contact-direct,.event-actions a,.event-actions button,.camp-quick-links a,.album-back,.opportunity-type{color:var(--dk-text)}
-.resource-region[open]>summary{background:#22304d}
-.history-date{color:#8fb6ff}
-.form-field input,.form-field textarea{background:#0f1829;color:var(--ink);border-color:#3a4864}
-.contact-form{color:var(--ink)}
-.site-footer{background:#090f1b}
-.opportunity-type.paid{background:#3a1d24;color:var(--dk-accent)}
-.skip{background:var(--dk-surface)}
-.album-card{background:var(--dk-surface)}
-.connection-url,.connection-category{color:var(--dk-accent)}
-html .board-history{border-color:var(--line)}
-html .board-history-note{background:var(--dk-surface)}
-html .board-term{background:var(--dk-surface);border-color:var(--line)}
-html .board-term summary:hover{background:#1f2c47}
-html .board-term-status,html .board-term thead{background:#1f2c47}
-html .board-term[open] summary,html .board-term th,html .board-term td{border-color:var(--line)}
-.volunteer-section,.site-footer .footer-bottom,.calendar-selection,.event-camp{border-color:var(--line)}
+html:not(.lt){color-scheme:dark;--ink:#e6ebf3;--muted:#aeb8c8;--light:#18233a;--line:#2b3954;--dk-bg:#0e1524;--dk-surface:#151f33;--dk-text:#f1f4f9;--dk-accent:#ff8a93}
+html:not(.lt) body{background:var(--dk-bg);color:var(--ink)}
+html:not(.lt) header{background:var(--dk-bg);border-bottom-color:#222e46}
+html:not(.lt) .topline{background:#090f1b}
+html:not(.lt) h1,html:not(.lt) h2,html:not(.lt) h3,html:not(.lt) h4,html:not(.lt) .album-title,html:not(.lt) .opportunity-card h3,html:not(.lt) .contact-form h2,html:not(.lt) #contact .contact-aside h2{color:var(--dk-text)}
+html:not(.lt) .eyebrow,html:not(.lt) .label,html:not(.lt) .home-about .text-link,html:not(.lt) nav a[aria-current="page"],html:not(.lt) nav a:hover,html:not(.lt) .text-link:hover,html:not(.lt) .brand strong span{color:var(--dk-accent)}
+html:not(.lt) #language,html:not(.lt) .about-toggle,html:not(.lt) .menu,html:not(.lt) .calendar-controls button,html:not(.lt) .bylaw-languages button,html:not(.lt) .bylaw-toolbar select{color:var(--ink)}
+html:not(.lt) #language{border-color:#3a4864}
+html:not(.lt) .about-submenu{background:var(--dk-surface);border-color:var(--line)}
+html:not(.lt) .about-submenu a:hover,html:not(.lt) .calendar-controls button:hover,html:not(.lt) .resource-region>summary:hover{background:#1f2c47}
+html:not(.lt) .brand img{filter:brightness(1.25) saturate(1.1)}
+html:not(.lt) .button.outline{color:var(--dk-text);border-color:#8d9ab0}
+html:not(.lt) .button.outline:hover{background:var(--dk-text);color:var(--dk-bg)}
+html:not(.lt) .events-section,html:not(.lt) .home-explore,html:not(.lt) .home-about,html:not(.lt) .community,html:not(.lt) .resources,html:not(.lt) .section.home-newsletter,html:not(.lt) .who-history.history-timeline,html:not(.lt) .who-motto,html:not(.lt) #contact.contact,html:not(.lt) .breadcrumb,html:not(.lt) .pillars article{background:var(--dk-bg)}
+html:not(.lt) .home-about,html:not(.lt) .section.home-newsletter{background:var(--light)}
+html:not(.lt) .calendar,html:not(.lt) .board-card,html:not(.lt) .explore-card,html:not(.lt) .contact-form,html:not(.lt) .resource-region,html:not(.lt) .connection-list a,html:not(.lt) .connection-list .is-unlinked,html:not(.lt) .history-entry,html:not(.lt) .camp-quick-links a,html:not(.lt) #calendar-sync-status,html:not(.lt) .opportunity-card,html:not(.lt) .bylaw-languages button,html:not(.lt) .bylaw-toolbar select,html:not(.lt) .calendar-controls button{background:var(--dk-surface);border-color:var(--line)}
+html:not(.lt) .calendar-day{color:var(--ink)}
+html:not(.lt) .calendar-day:hover,html:not(.lt) .calendar-day[aria-pressed="true"]{background:#24345a}
+html:not(.lt) .calendar-day[aria-pressed="true"]{border-color:#8d9ab0}
+html:not(.lt) .connection-list .connection-name,html:not(.lt) .calendar-event .event-time,html:not(.lt) .resource-region>summary::after,html:not(.lt) #contact .contact-direct,html:not(.lt) .event-actions a,html:not(.lt) .event-actions button,html:not(.lt) .camp-quick-links a,html:not(.lt) .album-back,html:not(.lt) .opportunity-type{color:var(--dk-text)}
+html:not(.lt) .resource-region[open]>summary{background:#22304d}
+html:not(.lt) .history-date{color:#8fb6ff}
+html:not(.lt) .form-field input,html:not(.lt) .form-field textarea{background:#0f1829;color:var(--ink);border-color:#3a4864}
+html:not(.lt) .contact-form{color:var(--ink)}
+html:not(.lt) .site-footer{background:#090f1b}
+html:not(.lt) .opportunity-type.paid{background:#3a1d24;color:var(--dk-accent)}
+html:not(.lt) .skip{background:var(--dk-surface)}
+html:not(.lt) .album-card{background:var(--dk-surface)}
+html:not(.lt) .connection-url,html:not(.lt) .connection-category{color:var(--dk-accent)}
+html:not(.lt) .board-history{border-color:var(--line)}
+html:not(.lt) .board-history-note{background:var(--dk-surface)}
+html:not(.lt) .board-term{background:var(--dk-surface);border-color:var(--line)}
+html:not(.lt) .board-term summary:hover{background:#1f2c47}
+html:not(.lt) .board-term-status,html:not(.lt) .board-term thead{background:#1f2c47}
+html:not(.lt) .board-term[open] summary,html:not(.lt) .board-term th,html:not(.lt) .board-term td{border-color:var(--line)}
+html:not(.lt) .volunteer-section,html:not(.lt) .site-footer .footer-bottom,html:not(.lt) .calendar-selection,html:not(.lt) .event-camp{border-color:var(--line)}
+html:not(.lt) .opportunity-card{background:var(--dk-surface);border-color:var(--line)}
+html:not(.lt) .opportunity-card h3,html:not(.lt) .album-title,html:not(.lt) .album-back{color:var(--dk-text)}
+html:not(.lt) .opportunity-type{background:#1f2c47;color:var(--dk-text)}
 }
+html.dk{color-scheme:dark;--ink:#e6ebf3;--muted:#aeb8c8;--light:#18233a;--line:#2b3954;--dk-bg:#0e1524;--dk-surface:#151f33;--dk-text:#f1f4f9;--dk-accent:#ff8a93}
+html.dk body{background:var(--dk-bg);color:var(--ink)}
+html.dk header{background:var(--dk-bg);border-bottom-color:#222e46}
+html.dk .topline{background:#090f1b}
+html.dk h1,html.dk h2,html.dk h3,html.dk h4,html.dk .album-title,html.dk .opportunity-card h3,html.dk .contact-form h2,html.dk #contact .contact-aside h2{color:var(--dk-text)}
+html.dk .eyebrow,html.dk .label,html.dk .home-about .text-link,html.dk nav a[aria-current="page"],html.dk nav a:hover,html.dk .text-link:hover,html.dk .brand strong span{color:var(--dk-accent)}
+html.dk #language,html.dk .about-toggle,html.dk .menu,html.dk .calendar-controls button,html.dk .bylaw-languages button,html.dk .bylaw-toolbar select{color:var(--ink)}
+html.dk #language{border-color:#3a4864}
+html.dk .about-submenu{background:var(--dk-surface);border-color:var(--line)}
+html.dk .about-submenu a:hover,html.dk .calendar-controls button:hover,html.dk .resource-region>summary:hover{background:#1f2c47}
+html.dk .brand img{filter:brightness(1.25) saturate(1.1)}
+html.dk .button.outline{color:var(--dk-text);border-color:#8d9ab0}
+html.dk .button.outline:hover{background:var(--dk-text);color:var(--dk-bg)}
+html.dk .events-section,html.dk .home-explore,html.dk .home-about,html.dk .community,html.dk .resources,html.dk .section.home-newsletter,html.dk .who-history.history-timeline,html.dk .who-motto,html.dk #contact.contact,html.dk .breadcrumb,html.dk .pillars article{background:var(--dk-bg)}
+html.dk .home-about,html.dk .section.home-newsletter{background:var(--light)}
+html.dk .calendar,html.dk .board-card,html.dk .explore-card,html.dk .contact-form,html.dk .resource-region,html.dk .connection-list a,html.dk .connection-list .is-unlinked,html.dk .history-entry,html.dk .camp-quick-links a,html.dk #calendar-sync-status,html.dk .opportunity-card,html.dk .bylaw-languages button,html.dk .bylaw-toolbar select,html.dk .calendar-controls button{background:var(--dk-surface);border-color:var(--line)}
+html.dk .calendar-day{color:var(--ink)}
+html.dk .calendar-day:hover,html.dk .calendar-day[aria-pressed="true"]{background:#24345a}
+html.dk .calendar-day[aria-pressed="true"]{border-color:#8d9ab0}
+html.dk .connection-list .connection-name,html.dk .calendar-event .event-time,html.dk .resource-region>summary::after,html.dk #contact .contact-direct,html.dk .event-actions a,html.dk .event-actions button,html.dk .camp-quick-links a,html.dk .album-back,html.dk .opportunity-type{color:var(--dk-text)}
+html.dk .resource-region[open]>summary{background:#22304d}
+html.dk .history-date{color:#8fb6ff}
+html.dk .form-field input,html.dk .form-field textarea{background:#0f1829;color:var(--ink);border-color:#3a4864}
+html.dk .contact-form{color:var(--ink)}
+html.dk .site-footer{background:#090f1b}
+html.dk .opportunity-type.paid{background:#3a1d24;color:var(--dk-accent)}
+html.dk .skip{background:var(--dk-surface)}
+html.dk .album-card{background:var(--dk-surface)}
+html.dk .connection-url,html.dk .connection-category{color:var(--dk-accent)}
+html.dk .board-history{border-color:var(--line)}
+html.dk .board-history-note{background:var(--dk-surface)}
+html.dk .board-term{background:var(--dk-surface);border-color:var(--line)}
+html.dk .board-term summary:hover{background:#1f2c47}
+html.dk .board-term-status,html.dk .board-term thead{background:#1f2c47}
+html.dk .board-term[open] summary,html.dk .board-term th,html.dk .board-term td{border-color:var(--line)}
+html.dk .volunteer-section,html.dk .site-footer .footer-bottom,html.dk .calendar-selection,html.dk .event-camp{border-color:var(--line)}
+html.dk .opportunity-card{background:var(--dk-surface);border-color:var(--line)}
+html.dk .opportunity-card h3,html.dk .album-title,html.dk .album-back{color:var(--dk-text)}
+html.dk .opportunity-type{background:#1f2c47;color:var(--dk-text)}
+html.lt{color-scheme:light}
+/* Light/dark switch in the header */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid #d5d8df;border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle:hover{border-color:var(--navy)}
+.theme-toggle:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-color-scheme:dark){html:not(.lt) .theme-toggle{border-color:#3a4864}}
+html.dk .theme-toggle{border-color:#3a4864}
+@media(max-width:480px){header{gap:8px}.theme-toggle,#language{min-width:40px;min-height:40px}.brand img{width:150px}}
+@media(max-width:380px){.brand img{width:132px}}
