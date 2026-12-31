@@ -186,7 +186,7 @@ def download_site_images(site):
         images = []
     for entry in images:
         file_id, path = entry.get('id', ''), entry.get('path', '')
-        if not re.fullmatch(r'[A-Za-z0-9_-]+', file_id) or not re.fullmatch(r'assets/[A-Za-z0-9_/-]+\.jpg', path):
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', file_id) or not re.fullmatch(r'assets/[A-Za-z0-9_/-]+\.jpe?g', path):
             continue
         cached = download_photo(file_id)
         if cached:
