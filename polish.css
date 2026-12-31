@@ -157,3 +157,6 @@ html.lt{color-scheme:light}
 html.dk .theme-toggle{border-color:#3a4864}
 @media(max-width:480px){header{gap:8px}.theme-toggle,#language{min-width:40px;min-height:40px}.brand img{width:150px}}
 @media(max-width:380px){.brand img{width:132px}}
+/* Keep page-banner breadcrumbs see-through in dark mode (the plain .breadcrumb rule above would give them a box) */
+@media (prefers-color-scheme:dark){html:not(.lt) .page-banner .breadcrumb{background:none}}
+html.dk .page-banner .breadcrumb{background:none}
