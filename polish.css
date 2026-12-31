@@ -64,3 +64,43 @@ body{font-size:1rem}
 .camp-quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .camp-quick-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:650;font-size:.92rem;text-decoration:none}
 .camp-quick-links a:hover{border-color:var(--navy);color:var(--red)}
+
+/* Dark mode: follows the visitor's phone or computer setting. */
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark;--ink:#e6ebf3;--muted:#aeb8c8;--light:#18233a;--line:#2b3954;--dk-bg:#0e1524;--dk-surface:#151f33;--dk-text:#f1f4f9;--dk-accent:#ff8a93}
+body{background:var(--dk-bg);color:var(--ink)}
+header{background:var(--dk-bg);border-bottom-color:#222e46}
+.topline{background:#090f1b}
+h1,h2,h3,h4,.album-title,.opportunity-card h3,.contact-form h2,#contact .contact-aside h2{color:var(--dk-text)}
+.eyebrow,.label,.home-about .text-link,nav a[aria-current="page"],nav a:hover,.text-link:hover,.brand strong span{color:var(--dk-accent)}
+#language,.about-toggle,.menu,.calendar-controls button,.bylaw-languages button,.bylaw-toolbar select{color:var(--ink)}
+#language{border-color:#3a4864}
+.about-submenu{background:var(--dk-surface);border-color:var(--line)}
+.about-submenu a:hover,.calendar-controls button:hover,.resource-region>summary:hover{background:#1f2c47}
+.brand img{filter:brightness(1.25) saturate(1.1)}
+.button.outline{color:var(--dk-text);border-color:#8d9ab0}
+.button.outline:hover{background:var(--dk-text);color:var(--dk-bg)}
+.events-section,.home-explore,.home-about,.community,.resources,.section.home-newsletter,.who-history.history-timeline,.who-motto,#contact.contact,.breadcrumb,.pillars article{background:var(--dk-bg)}
+.home-about,.section.home-newsletter{background:var(--light)}
+.calendar,.board-card,.explore-card,.contact-form,.resource-region,.connection-list a,.connection-list .is-unlinked,.history-entry,.camp-quick-links a,#calendar-sync-status,.opportunity-card,.bylaw-languages button,.bylaw-toolbar select,.calendar-controls button{background:var(--dk-surface);border-color:var(--line)}
+.calendar-day{color:var(--ink)}
+.calendar-day:hover,.calendar-day[aria-pressed="true"]{background:#24345a}
+.calendar-day[aria-pressed="true"]{border-color:#8d9ab0}
+.connection-list .connection-name,.calendar-event .event-time,.resource-region>summary::after,#contact .contact-direct,.event-actions a,.event-actions button,.camp-quick-links a,.album-back,.opportunity-type{color:var(--dk-text)}
+.resource-region[open]>summary{background:#22304d}
+.history-date{color:#8fb6ff}
+.form-field input,.form-field textarea{background:#0f1829;color:var(--ink);border-color:#3a4864}
+.contact-form{color:var(--ink)}
+.site-footer{background:#090f1b}
+.opportunity-type.paid{background:#3a1d24;color:var(--dk-accent)}
+.skip{background:var(--dk-surface)}
+.album-card{background:var(--dk-surface)}
+.connection-url,.connection-category{color:var(--dk-accent)}
+html .board-history{border-color:var(--line)}
+html .board-history-note{background:var(--dk-surface)}
+html .board-term{background:var(--dk-surface);border-color:var(--line)}
+html .board-term summary:hover{background:#1f2c47}
+html .board-term-status,html .board-term thead{background:#1f2c47}
+html .board-term[open] summary,html .board-term th,html .board-term td{border-color:var(--line)}
+.volunteer-section,.site-footer .footer-bottom,.calendar-selection,.event-camp{border-color:var(--line)}
+}
